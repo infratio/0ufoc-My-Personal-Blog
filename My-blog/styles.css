@@ -567,3 +567,37 @@ main {
         text-decoration: underline;
     }
 }
+
+/* Psychology page styles */
+.psychology-categories {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2xl);
+}
+
+.category-section {
+    padding-bottom: var(--space-xl);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.category-section:last-child {
+    border-bottom: none;
+}
+
+.category-title {
+    font-size: var(--font-size-xl);
+    font-weight: 600;
+    margin-bottom: var(--space-xs);
+}
+
+.category-description {
+    color: var(--color-text-muted);
+    margin-bottom: var(--space-lg);
+    line-height: var(--line-height-relaxed);
+}
+
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: var(--space-lg);
+}

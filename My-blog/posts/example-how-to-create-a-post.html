@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn how to create new blog posts for your static site using the template method">
+    <title>0ufoc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <script src="../script.js" defer></script>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title"><a href="../index.html">My Personal Blog</a></h1>
+            <p class="site-tagline">Thoughts, projects, and experiences</p>
+            <nav class="site-nav">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../psychology.html">Psychology</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article>
+            <header class="article-header">
+                <h1 class="article-title">How to Create New Blog Posts</h1>
+                <div class="article-meta">
+                    <time datetime="2026-10-17">October 17, 2026</time>
+                    <span class="article-tags">
+                        <span class="tag">tutorial</span>
+                        <span class="tag">blogging</span>
+                    </span>
+                </div>
+            </header>
+
+            <div class="article-content">
+                <p>Creating new blog posts for your static site is simple once you know the pattern. Here's exactly how to do it:</p>
+
+                <h2>Step 1: Create the Post File</h2>
+                <ol>
+                    <li>Go to your <code>posts/</code> folder</li>
+                    <li>Copy the file <code>new-post-template.html</code></li>
+                    <li>Paste it and rename it to something like <code>my-awesome-post.html</code></li>
+                </ol>
+
+                <h2>Step 2: Edit the Content</h2>
+                <ol>
+                    <li>Open your new HTML file in a text editor (like Notepad, VS Code, etc.)</li>
+                    <li>Replace these sections:
+                        <ul>
+                            <li><strong>{{TITLE}}</strong> → Replace with your actual post title</li>
+                            <li><strong>{{META_DESCRIPTION}}</strong> → Replace with a brief description of your post (for SEO)</li>
+                            <li><strong>{{DATE}}</strong> → Replace with today's date in YYYY-MM-DD format (like 2026-10-17)</li>
+                            <li><strong>{{DATE_DISPLAY}}</strong> → Replace with the same date in long format (like October 17, 2026)</li>
+                            <li><strong>{{TAGS}}</strong> → Replace with tag HTML like: <code>&lt;span class=&quot;tag&quot;&gt;tutorial&lt;/span&gt;&lt;span class=&quot;tag&quot;&gt;guide&lt;/span&gt;</code></li>
+                            <li><strong>{{CONTENT}}</strong> → Replace this entire line with your actual blog post content</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h2>Step 3: Add Your Post to the Homepage</h2>
+                <ol>
+                    <li>Open <code>index.html</code> in your text editor</li>
+                    <li>Find the section that starts with <code>&lt;section class=&quot;posts&quot;&gt;</code></li>
+                    <li>Right after the opening tag (<code>&lt;section class=&quot;posts&quot;&gt;</code>), paste this block:
+                        <pre><code>&lt;article class=&quot;post-card&quot;&gt;
+    &lt;header class=&quot;post-header&quot;&gt;
+        &lt;h2 class=&quot;post-title&quot;&gt;&lt;a href=&quot;posts/my-awesome-post.html&quot;&gt;How to Create New Blog Posts&lt;/a&gt;&lt;/h2&gt;
+        &lt;time class=&quot;post-date&quot; datetime=&quot;2026-10-17&quot;&gt;October 17, 2026&lt;/time&gt;
+    &lt;/header&gt;
+    &lt;div class=&quot;post-excerpt&quot;&gt;
+        &lt;p&gt;Learn how to create new blog posts for your static site using the template method.&lt;/p&gt;
+    &lt;/div&gt;
+    &lt;footer class=&quot;post-footer&quot;&gt;
+        &lt;a href=&quot;posts/my-awesome-post.html&quot; class=&quot;read-more&quot;&gt;Read more →&lt;/a&gt;
+        &lt;span class=&quot;post-tags&quot;&gt;
+            &lt;span class=&quot;tag&quot;&gt;tutorial&lt;/span&gt;
+            &lt;span class=&quot;tag&quot;&gt;blogging&lt;/span&gt;
+        &lt;/span&gt;
+    &lt;/footer&gt;
+&lt;/article&gt;
+</code></pre>
+                    </li>
+                    <li>Make sure to change:
+                        <ul>
+                            <li>The href in the link to match your filename</li>
+                            <li>The post title in the h2</li>
+                            <li>The date in the time tag</li>
+                            <li>The excerpt text</li>
+                            <li>The tags to match your post</li>
+                        </ul>
+                    </li>
+                </ol>
+
+                <h2>Step 4: Save and Publish</h2>
+                <ol>
+                    <li>Save both files (your new post and index.html)</li>
+                    <li>Commit your changes to Git:</li>
+                    </ol>
+                    <pre><code>git add posts\my-awesome-post.html index.html
+git commit -m "Add: How to Create New Blog Posts"
+git push
+</code></pre>
+
+                <h2>Example Completed Post</h2>
+                <p>Here's what your final files should look like:</p>
+                <h3>Your new post file (posts/my-awesome-post.html):</h3>
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;Learn how to create new blog posts for your static site&quot;&gt;
+    &lt;title&gt;0ufoc&lt;/title&gt;
+    &lt;!-- ... rest of head ...&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- ... header ...&gt;
+    &lt;main class=&quot;container&quot;&gt;
+        &lt;article&gt;
+            &lt;header class=&quot;article-header&quot;&gt;
+                &lt;h1 class=&quot;article-title&quot;&gt;How to Create New Blog Posts&lt;/h1&gt;
+                &lt;div class=&quot;article-meta&quot;&gt;
+                    &lt;time datetime=&quot;2026-10-17&quot;&gt;October 17, 2026&lt;/time&gt;
+                    &lt;span class=&quot;article-tags&quot;&gt;
+                        &lt;span class=&quot;tag&quot;&gt;tutorial&lt;/span&gt;
+                        &lt;span class=&quot;tag&quot;&gt;blogging&lt;/span&gt;
+                    &lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/header&gt;
+            &lt;div class=&quot;article-content&quot;&gt;
+                &lt;!-- YOUR ACTUAL CONTENT GOES HERE --&gt;
+                &lt;p&gt;This is where you write your blog post!&lt;/p&gt;
+            &lt;/div&gt;
+        &lt;/article&gt;
+        &lt;!-- ... pagination ...&gt;
+    &lt;/main&gt;
+    &lt;!-- ... footer with your social links ...&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+
+                <p>That's it! Once you've done this a couple times, it becomes very quick and easy.</p>
+
+                <h2>Remember Your Links Are Already Set!</h2>
+                <p>Your social media links in the footer are already pointing to:</p>
+                <ul>
+                    <li><strong>GitHub:</strong> <a href="https://github.com/infratio" target="_blank">@infratio</a></li>
+                    <li><strong>Twitter:</strong> <a href="https://twitter.com/0ufoc" target="_blank">@0ufoc</a></li>
+                    <li><strong>Email:</strong> <a href="mailto:olowejosh2005@gmail.com">olowejosh2005@gmail.com</a></li>
+                </ul>
+            </div>
+        </article>
+
+        <nav class="pagination">
+            <a href="../index.html" class="prev">← Back to Home</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 My Personal Blog. Built with HTML, CSS & JavaScript.</p>
+            <nav class="footer-nav">
+                <a href="https://github.com/infratio" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://twitter.com/0ufoc" target="_blank" rel="noopener">Twitter</a>
+                <a href="mailto:olowejosh2005@gmail.com">Email</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

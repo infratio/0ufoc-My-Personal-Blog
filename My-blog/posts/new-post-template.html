@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{META_DESCRIPTION}}">
+    <title>0ufoc</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <script src="../script.js" defer></script>
+    <header class="site-header">
+        <div class="container">
+            <h1 class="site-title"><a href="../index.html">My Personal Blog</a></h1>
+            <p class="site-tagline">Thoughts, projects, and experiences</p>
+            <nav class="site-nav">
+                <a href="../index.html">Home</a>
+                <a href="../about.html">About</a>
+                <a href="../projects.html">Projects</a>
+                <a href="../psychology.html">Psychology</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article>
+            <header class="article-header">
+                <h1 class="article-title">{{TITLE}}</h1>
+                <div class="article-meta">
+                    <time datetime="{{DATE}}">{{DATE_DISPLAY}}</time>
+                    <span class="article-tags">
+                        {{TAGS}}
+                    </span>
+                </div>
+            </header>
+
+            <div class="article-content">
+                {{CONTENT}}
+            </div>
+        </article>
+
+        <nav class="pagination">
+            <a href="../index.html" class="prev">← Back to Home</a>
+        </nav>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <p>&copy; 2026 My Personal Blog. Built with HTML, CSS & JavaScript.</p>
+            <nav class="footer-nav">
+                <a href="https://github.com/infratio" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://twitter.com/0ufoc" target="_blank" rel="noopener">Twitter</a>
+                <a href="mailto:olowejosh2005@gmail.com">Email</a>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>
