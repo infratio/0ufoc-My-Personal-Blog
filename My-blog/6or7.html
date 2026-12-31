@@ -3,24 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="$6OR7 - The most based meme coin on Solana. Community driven, zero tax, burnt LP.">
+    <meta name="description" content="$6OR7 - The most based meme coin. Community driven, zero tax, burnt LP.">
     <title>$6OR7 | Based Meme Coin</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0a0a0a;
-            --bg-elevated: #111111;
+            --bg: #0a080d;
+            --bg-elevated: #130f1a;
             --fg: #fafafa;
-            --muted: #6b6b6b;
-            --accent: #00ff88;
-            --accent-dim: rgba(0, 255, 136, 0.15);
-            --accent-glow: rgba(0, 255, 136, 0.4);
-            --card: #161616;
-            --border: #2a2a2a;
-            --warning: #ff3366;
-            --warning-dim: rgba(255, 51, 102, 0.15);
+            --muted: #8b7d9a;
+            --gold: #d4a843;
+            --gold-dim: rgba(212, 168, 67, 0.15);
+            --gold-glow: rgba(212, 168, 67, 0.4);
+            --purple: #9b5de5;
+            --purple-dim: rgba(155, 93, 229, 0.15);
+            --purple-glow: rgba(155, 93, 229, 0.4);
+            --purple-deep: #6a0dad;
+            --card: #1a1423;
+            --border: #3d2d4a;
         }
 
         * {
@@ -72,7 +74,7 @@
         .orb-1 {
             width: 400px;
             height: 400px;
-            background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+            background: radial-gradient(circle, var(--purple-dim) 0%, transparent 70%);
             top: -100px;
             right: -100px;
             animation-delay: 0s;
@@ -81,7 +83,7 @@
         .orb-2 {
             width: 300px;
             height: 300px;
-            background: radial-gradient(circle, var(--warning-dim) 0%, transparent 70%);
+            background: radial-gradient(circle, var(--gold-dim) 0%, transparent 70%);
             bottom: 20%;
             left: -100px;
             animation-delay: -7s;
@@ -90,7 +92,7 @@
         .orb-3 {
             width: 250px;
             height: 250px;
-            background: radial-gradient(circle, rgba(0, 255, 136, 0.08) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(155, 93, 229, 0.08) 0%, transparent 70%);
             top: 40%;
             left: 50%;
             animation-delay: -14s;
@@ -107,7 +109,7 @@
         ::-webkit-scrollbar { width: 8px; }
         ::-webkit-scrollbar-track { background: var(--bg); }
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+        ::-webkit-scrollbar-thumb:hover { background: var(--purple); }
 
         /* Container */
         .container {
@@ -148,7 +150,7 @@
         .logo-icon {
             width: 44px;
             height: 44px;
-            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 100%);
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple) 100%);
             border-radius: 12px;
             display: flex;
             align-items: center;
@@ -156,20 +158,20 @@
             font-weight: 700;
             font-size: 18px;
             color: var(--bg);
-            box-shadow: 0 0 30px var(--accent-glow);
+            box-shadow: 0 0 30px var(--purple-glow);
             animation: pulse 3s ease-in-out infinite;
         }
 
         @keyframes pulse {
-            0%, 100% { box-shadow: 0 0 30px var(--accent-glow); }
-            50% { box-shadow: 0 0 50px var(--accent-glow), 0 0 80px var(--accent-glow); }
+            0%, 100% { box-shadow: 0 0 30px var(--purple-glow); }
+            50% { box-shadow: 0 0 50px var(--purple-glow), 0 0 80px var(--purple-glow); }
         }
 
         .logo-text {
             font-weight: 700;
             font-size: 22px;
             letter-spacing: -0.5px;
-            background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
+            background: linear-gradient(135deg, var(--fg) 0%, var(--purple) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -197,12 +199,12 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--accent);
+            background: var(--purple);
             transition: width 0.3s;
         }
 
         .nav-links a:hover {
-            color: var(--accent);
+            color: var(--purple);
         }
 
         .nav-links a:hover::after {
@@ -234,14 +236,14 @@
         }
 
         .btn-primary {
-            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 100%);
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple) 100%);
             color: var(--bg);
-            box-shadow: 0 4px 20px var(--accent-glow);
+            box-shadow: 0 4px 20px var(--purple-glow);
         }
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px var(--accent-glow);
+            box-shadow: 0 8px 30px var(--purple-glow);
         }
 
         .btn-secondary {
@@ -251,29 +253,29 @@
         }
 
         .btn-secondary:hover {
-            border-color: var(--accent);
-            color: var(--accent);
+            border-color: var(--purple);
+            color: var(--purple);
         }
 
         .btn-outline {
             background: transparent;
-            color: var(--accent);
-            border: 1px solid var(--accent);
+            color: var(--purple);
+            border: 1px solid var(--purple);
         }
 
         .btn-outline:hover {
-            background: var(--accent-dim);
+            background: var(--purple-dim);
         }
 
         .btn-warning {
-            background: linear-gradient(135deg, var(--warning) 0%, #ff1a53 100%);
+            background: linear-gradient(135deg, var(--gold) 0%, var(--gold) 100%);
             color: white;
-            box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3);
+            box-shadow: 0 4px 20px var(--gold-glow);
         }
 
         .btn-warning:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 30px rgba(255, 51, 102, 0.4);
+            box-shadow: 0 8px 30px var(--gold-glow);
         }
 
         .btn-sm {
@@ -301,12 +303,12 @@
             align-items: center;
             gap: 8px;
             padding: 8px 16px;
-            background: var(--accent-dim);
-            border: 1px solid rgba(0, 255, 136, 0.3);
+            background: var(--purple-dim);
+            border: 1px solid rgba(155, 93, 229, 0.3);
             border-radius: 50px;
             font-size: 13px;
             font-weight: 600;
-            color: var(--accent);
+            color: var(--purple);
             margin-bottom: 32px;
             animation: fadeInUp 0.8s ease-out;
         }
@@ -315,7 +317,7 @@
             content: '';
             width: 8px;
             height: 8px;
-            background: var(--accent);
+            background: var(--purple);
             border-radius: 50%;
             animation: blink 1.5s ease-in-out infinite;
         }
@@ -335,7 +337,7 @@
         }
 
         .hero h1 .ticker {
-            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 50%, var(--warning) 100%);
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple) 50%, var(--gold) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -390,7 +392,7 @@
             font-size: clamp(28px, 4vw, 40px);
             font-weight: 700;
             font-family: 'JetBrains Mono', monospace;
-            background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
+            background: linear-gradient(135deg, var(--fg) 0%, var(--purple) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -420,8 +422,8 @@
         .section-tag {
             display: inline-block;
             padding: 6px 14px;
-            background: var(--accent-dim);
-            color: var(--accent);
+            background: var(--purple-dim);
+            color: var(--purple);
             border-radius: 50px;
             font-size: 12px;
             font-weight: 600;
@@ -438,7 +440,7 @@
         }
 
         .section-title span {
-            color: var(--accent);
+            color: var(--purple);
         }
 
         .section-desc {
@@ -449,7 +451,7 @@
 
         /* Tokenomics */
         .tokenomics {
-            background: linear-gradient(180deg, transparent 0%, var(--accent-dim) 100%);
+            background: linear-gradient(180deg, transparent 0%, var(--purple-dim) 100%);
         }
 
         .tokenomics-grid {
@@ -475,14 +477,14 @@
             left: 0;
             right: 0;
             height: 3px;
-            background: linear-gradient(90deg, var(--accent), var(--warning));
+            background: linear-gradient(90deg, var(--purple), var(--gold));
             transform: scaleX(0);
             transform-origin: left;
             transition: transform 0.3s;
         }
 
         .token-card:hover {
-            border-color: var(--accent);
+            border-color: var(--purple);
             transform: translateY(-4px);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
         }
@@ -502,10 +504,10 @@
             margin-bottom: 20px;
         }
 
-        .token-icon.green { background: var(--accent-dim); color: var(--accent); }
-        .token-icon.orange { background: var(--warning-dim); color: var(--warning); }
-        .token-icon.blue { background: rgba(0, 180, 255, 0.15); color: #00b4ff; }
-        .token-icon.purple { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
+        .token-icon.purple { background: var(--purple-dim); color: var(--purple); }
+        .token-icon.gold { background: var(--gold-dim); color: var(--gold); }
+        .token-icon.blue { background: var(--purple-dim); color: var(--purple); }
+        .token-icon.teal { background: var(--gold-dim); color: var(--gold); }
 
         .token-card h3 {
             font-size: 20px;
@@ -567,7 +569,7 @@
             width: 48px;
             height: 48px;
             border-radius: 12px;
-            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 100%);
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple) 100%);
             color: var(--bg);
             font-family: 'JetBrains Mono', monospace;
             font-weight: 700;
@@ -576,7 +578,7 @@
             align-items: center;
             justify-content: center;
             margin: 0 auto 20px;
-            box-shadow: 0 8px 24px var(--accent-glow);
+            box-shadow: 0 8px 24px var(--purple-glow);
         }
 
         .step-card h3 {
@@ -595,7 +597,7 @@
             display: inline-flex;
             align-items: center;
             gap: 6px;
-            color: var(--accent);
+            color: var(--purple);
             font-weight: 600;
             font-size: 13px;
             text-decoration: none;
@@ -640,7 +642,7 @@
         }
 
         .copy-btn {
-            background: var(--accent);
+            background: var(--purple);
             color: var(--bg);
             border: none;
             padding: 8px 16px;
@@ -652,16 +654,16 @@
         }
 
         .copy-btn:hover {
-            background: #00cc6a;
+            background: var(--purple);
         }
 
         .copy-btn.copied {
-            background: var(--warning);
+            background: var(--gold);
         }
 
         /* Roadmap */
         .roadmap {
-            background: linear-gradient(180deg, transparent 0%, var(--warning-dim) 100%);
+            background: linear-gradient(180deg, transparent 0%, var(--gold-dim) 100%);
         }
 
         .roadmap-timeline {
@@ -677,7 +679,7 @@
             top: 0;
             bottom: 0;
             width: 2px;
-            background: linear-gradient(180deg, var(--accent), var(--warning));
+            background: linear-gradient(180deg, var(--purple), var(--gold));
         }
 
         .roadmap-item {
@@ -696,7 +698,7 @@
             height: 14px;
             border-radius: 50%;
             background: var(--bg);
-            border: 3px solid var(--accent);
+            border: 3px solid var(--purple);
             margin-top: 4px;
             flex-shrink: 0;
             position: relative;
@@ -705,18 +707,18 @@
         }
 
         .roadmap-item.done .roadmap-dot {
-            background: var(--accent);
+            background: var(--purple);
         }
 
         .roadmap-item.current .roadmap-dot {
-            background: var(--warning);
-            border-color: var(--warning);
+            background: var(--gold);
+            border-color: var(--gold);
             animation: pulse-dot 2s ease-in-out infinite;
         }
 
         @keyframes pulse-dot {
-            0%, 100% { box-shadow: 0 0 0 4px var(--bg), 0 0 10px var(--warning); }
-            50% { box-shadow: 0 0 0 4px var(--bg), 0 0 20px var(--warning); }
+            0%, 100% { box-shadow: 0 0 0 4px var(--bg), 0 0 10px var(--gold); }
+            50% { box-shadow: 0 0 0 4px var(--bg), 0 0 20px var(--gold); }
         }
 
         .roadmap-content {
@@ -730,8 +732,8 @@
         .roadmap-phase {
             display: inline-block;
             padding: 4px 10px;
-            background: var(--accent-dim);
-            color: var(--accent);
+            background: var(--purple-dim);
+            color: var(--purple);
             border-radius: 50px;
             font-size: 11px;
             font-weight: 600;
@@ -741,8 +743,8 @@
         }
 
         .roadmap-item.current .roadmap-phase {
-            background: var(--warning-dim);
-            color: var(--warning);
+            background: var(--gold-dim);
+            color: var(--gold);
         }
 
         .roadmap-content h3 {
@@ -773,7 +775,7 @@
         }
 
         .roadmap-tasks li.done {
-            color: var(--accent);
+            color: var(--purple);
         }
 
         .roadmap-tasks li::before {
@@ -786,8 +788,8 @@
         }
 
         .roadmap-tasks li.done::before {
-            background: var(--accent);
-            border-color: var(--accent);
+            background: var(--purple);
+            border-color: var(--purple);
             background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230a0a0a'%3E%3Cpath d='M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z'/%3E%3C/svg%3E");
             background-size: 12px;
             background-position: center;
@@ -812,7 +814,7 @@
         }
 
         .meme-card:hover {
-            border-color: var(--accent);
+            border-color: var(--purple);
             transform: scale(1.02);
         }
 
@@ -836,7 +838,7 @@
         /* Social Links */
         .social-section {
             text-align: center;
-            background: linear-gradient(180deg, transparent 0%, var(--accent-dim) 100%);
+            background: linear-gradient(180deg, transparent 0%, var(--purple-dim) 100%);
         }
 
         .social-links {
@@ -881,8 +883,8 @@
         }
 
         .social-btn.dexscreener:hover {
-            border-color: var(--accent);
-            box-shadow: 0 12px 30px var(--accent-glow);
+            border-color: var(--purple);
+            box-shadow: 0 12px 30px var(--purple-glow);
         }
 
         .social-btn svg {
@@ -911,7 +913,7 @@
         }
 
         .footer-copy .mono {
-            color: var(--accent);
+            color: var(--purple);
         }
 
         .footer-links {
@@ -927,7 +929,7 @@
         }
 
         .footer-links a:hover {
-            color: var(--accent);
+            color: var(--purple);
         }
 
         /* Mobile menu */
@@ -1066,11 +1068,11 @@
         <section class="hero">
             <div class="container">
                 <div class="hero-content">
-                    <div class="hero-badge">LIVE ON SOLANA</div>
+                    <div class="hero-badge">LIVE ON CHAIN</div>
                     <h1>$6OR7 <span class="ticker mono">$6OR7</span></h1>
-                    <p class="hero-tagline">The most based meme coin on Solana. Zero tax. Burnt LP. Community owned. No team tokens. Just pure degen energy.</p>
+                    <p class="hero-tagline">The most based meme coin. Zero tax. Burnt LP. Community owned. No team tokens. Just pure degen energy.</p>
                     <div class="hero-cta-group">
-                        <a href="#buy" class="btn btn-primary">Buy $6OR7 on Raydium</a>
+                        <a href="#buy" class="btn btn-primary">Buy $6OR7 on DEX</a>
                         <a href="https://x.com/26OR7" target="_blank" rel="noopener" class="btn btn-outline">Follow @26OR7</a>
                         <a href="#community" class="btn btn-secondary">Join Community</a>
                     </div>
@@ -1107,7 +1109,7 @@
                 </div>
                 <div class="tokenomics-grid">
                     <article class="token-card">
-                        <div class="token-icon green">
+                        <div class="token-icon purple">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
                         </div>
                         <h3>Total Supply</h3>
@@ -1124,7 +1126,7 @@
                         </div>
                     </article>
                     <article class="token-card">
-                        <div class="token-icon orange">
+                        <div class="token-icon gold">
                             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5V21H17"></path><path d="M21 12V7H5V21H17"></path></svg>
                         </div>
                         <h3>Liquidity Burnt</h3>
@@ -1184,7 +1186,7 @@
                 <div class="section-header">
                     <span class="section-tag">How to Buy</span>
                     <h2 class="section-title">Get <span>$6OR7</span> in 3 Steps</h2>
-                    <p class="section-desc">No CEX needed. Trade directly on-chain with Phantom, Solflare, or any Solana wallet.</p>
+                    <p class="section-desc">No CEX needed. Trade directly on-chain with Phantom, Solflare, or any wallet.</p>
                 </div>
                 <div class="buy-steps">
                     <article class="step-card">
@@ -1202,14 +1204,14 @@
                     <article class="step-card">
                         <div class="step-number">3</div>
                         <h3>Swap for $6OR7</h3>
-                        <p>Go to Raydium or Jupiter, paste the contract address, and swap SOL for $6OR7.</p>
-                        <a href="https://raydium.io/" target="_blank" rel="noopener" class="step-link">Open Raydium →</a>
+                        <p>Go to a DEX, paste the contract address, and swap for $6OR7.</p>
+                        <a href="https://raydium.io/" target="_blank" rel="noopener" class="step-link">Open DEX →</a>
                     </article>
                 </div>
 
                 <div class="contract-box">
                     <h3>Contract Address</h3>
-                    <p>Copy and verify on <a href="https://solscan.io/" target="_blank" rel="noopener" style="color: var(--accent);">Solscan</a> before buying</p>
+                    <p>Copy and verify on <a href="https://solscan.io/" target="_blank" rel="noopener" style="color: var(--purple);">block explorer</a> before buying</p>
                     <div class="contract-address mono" id="contractAddress">
                         CONTRACT_ADDRESS_HERE
                     </div>
@@ -1232,11 +1234,11 @@
                         <div class="roadmap-content">
                             <span class="roadmap-phase">Phase 1 — Launch</span>
                             <h3>Fair Launch & Liquidity</h3>
-                            <p>Token deployed, LP burnt, contract renounced. Trading live on Raydium.</p>
+                            <p>Token deployed, LP burnt, contract renounced. Trading live on DEX.</p>
                             <ul class="roadmap-tasks">
-                                <li class="done">Token deployed on Solana</li>
+                                <li class="done">Token deployed</li>
                                 <li class="done">LP burnt & authority revoked</li>
-                                <li class="done">Live on Raydium & Jupiter</li>
+                                <li class="done">Live on DEX</li>
                                 <li class="done">CoinGecko / CMC application</li>
                             </ul>
                         </div>
@@ -1293,7 +1295,7 @@
                 <div class="section-header">
                     <span class="section-tag">Community</span>
                     <h2 class="section-title">The <span>Army</span></h2>
-                    <p class="section-desc">Memes, raids, alpha, and diamond hands. Join the most based community on Solana.</p>
+                    <p class="section-desc">Memes, raids, alpha, and diamond hands. Join the most based community.</p>
                 </div>
                 <div class="community-grid" id="memeGrid">
                     <!-- Meme cards will be inserted here -->
@@ -1365,12 +1367,12 @@
 
     <footer>
         <div class="container footer-inner">
-            <p class="footer-copy"><span class="mono">$6OR7</span> — Community driven meme coin on Solana. No team tokens. Burnt LP. Zero tax.</p>
+            <p class="footer-copy"><span class="mono">$6OR7</span> — Community driven meme coin. No team tokens. Burnt LP. Zero tax.</p>
             <div class="footer-links">
                 <a href="https://x.com/26OR7" target="_blank" rel="noopener">X/Twitter</a>
                 <a href="https://t.me/6OR7" target="_blank" rel="noopener">Telegram</a>
                 <a href="https://discord.gg/6OR7" target="_blank" rel="noopener">Discord</a>
-                <a href="#buy">Buy on Raydium</a>
+                <a href="#buy">Buy on DEX</a>
             </div>
         </div>
     </footer>
@@ -1479,7 +1481,7 @@
             const currentScroll = window.pageYOffset;
 
             if (currentScroll > 100) {
-                header.style.borderBottomColor = 'rgba(0, 255, 136, 0.2)';
+                header.style.borderBottomColor = 'rgba(155, 93, 229, 0.2)';
             } else {
                 header.style.borderBottomColor = 'var(--border)';
             }
