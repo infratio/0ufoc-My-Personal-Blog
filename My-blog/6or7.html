@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="$6OR7 - The most based meme coin on Solana. Community driven, zero tax, burnt LP.">
+    <title>$6OR7 | Based Meme Coin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0a0a;
+            --bg-elevated: #111111;
+            --fg: #fafafa;
+            --muted: #6b6b6b;
+            --accent: #00ff88;
+            --accent-dim: rgba(0, 255, 136, 0.15);
+            --accent-glow: rgba(0, 255, 136, 0.4);
+            --card: #161616;
+            --border: #2a2a2a;
+            --warning: #ff3366;
+            --warning-dim: rgba(255, 51, 102, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Background noise texture */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+            opacity: 0.03;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        /* Animated gradient orbs */
+        .orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent-dim) 0%, transparent 70%);
+            top: -100px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+
+        .orb-2 {
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, var(--warning-dim) 0%, transparent 70%);
+            bottom: 20%;
+            left: -100px;
+            animation-delay: -7s;
+        }
+
+        .orb-3 {
+            width: 250px;
+            height: 250px;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.08) 0%, transparent 70%);
+            top: 40%;
+            left: 50%;
+            animation-delay: -14s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(30px, -20px) scale(1.05); }
+            50% { transform: translate(-20px, 30px) scale(0.95); }
+            75% { transform: translate(20px, 20px) scale(1.02); }
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header */
+        header {
+            padding: 24px 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--fg);
+        }
+
+        .logo-icon {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--bg);
+            box-shadow: 0 0 30px var(--accent-glow);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 30px var(--accent-glow); }
+            50% { box-shadow: 0 0 50px var(--accent-glow), 0 0 80px var(--accent-glow); }
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: color 0.2s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-cta {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 600;
+            font-size: 14px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 100%);
+            color: var(--bg);
+            box-shadow: 0 4px 20px var(--accent-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--accent-glow);
+        }
+
+        .btn-secondary {
+            background: var(--card);
+            color: var(--fg);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+
+        .btn-outline:hover {
+            background: var(--accent-dim);
+        }
+
+        .btn-warning {
+            background: linear-gradient(135deg, var(--warning) 0%, #ff1a53 100%);
+            color: white;
+            box-shadow: 0 4px 20px rgba(255, 51, 102, 0.3);
+        }
+
+        .btn-warning:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(255, 51, 102, 0.4);
+        }
+
+        .btn-sm {
+            padding: 10px 20px;
+            font-size: 13px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--accent-dim);
+            border: 1px solid rgba(0, 255, 136, 0.3);
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 32px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .hero-badge::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: blink 1.5s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero h1 {
+            font-size: clamp(48px, 8vw, 96px);
+            font-weight: 700;
+            line-height: 1.05;
+            letter-spacing: -3px;
+            margin-bottom: 24px;
+            animation: fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        .hero h1 .ticker {
+            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 50%, var(--warning) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease-in-out infinite, fadeInUp 0.8s ease-out 0.1s both;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .hero-tagline {
+            font-size: clamp(18px, 3vw, 24px);
+            color: var(--muted);
+            max-width: 600px;
+            margin: 0 auto 48px;
+            font-weight: 400;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        .hero-cta-group {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Stats bar */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-top: 80px;
+            padding-top: 48px;
+            border-top: 1px solid var(--border);
+            animation: fadeInUp 0.8s ease-out 0.4s both;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 16px;
+        }
+
+        .stat-value {
+            font-size: clamp(28px, 4vw, 40px);
+            font-weight: 700;
+            font-family: 'JetBrains Mono', monospace;
+            background: linear-gradient(135deg, var(--fg) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            line-height: 1.1;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 64px;
+        }
+
+        .section-tag {
+            display: inline-block;
+            padding: 6px 14px;
+            background: var(--accent-dim);
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 5vw, 48px);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -1.5px;
+        }
+
+        .section-title span {
+            color: var(--accent);
+        }
+
+        .section-desc {
+            color: var(--muted);
+            font-size: 16px;
+            margin-top: 16px;
+        }
+
+        /* Tokenomics */
+        .tokenomics {
+            background: linear-gradient(180deg, transparent 0%, var(--accent-dim) 100%);
+        }
+
+        .tokenomics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .token-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .token-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), var(--warning));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.3s;
+        }
+
+        .token-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .token-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .token-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        .token-icon.green { background: var(--accent-dim); color: var(--accent); }
+        .token-icon.orange { background: var(--warning-dim); color: var(--warning); }
+        .token-icon.blue { background: rgba(0, 180, 255, 0.15); color: #00b4ff; }
+        .token-icon.purple { background: rgba(168, 85, 247, 0.15); color: #a855f7; }
+
+        .token-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .token-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .token-meta {
+            display: flex;
+            gap: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+        }
+
+        .token-meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .token-meta-label {
+            font-size: 11px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .token-meta-value {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--fg);
+        }
+
+        /* How to Buy */
+        .buy-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-bottom: 48px;
+        }
+
+        .step-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--accent) 0%, #00cc6a 100%);
+            color: var(--bg);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 8px 24px var(--accent-glow);
+        }
+
+        .step-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .step-card p {
+            color: var(--muted);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .step-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 13px;
+            text-decoration: none;
+            transition: gap 0.2s;
+        }
+
+        .step-link:hover {
+            gap: 10px;
+        }
+
+        .contract-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contract-box h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .contract-box p {
+            color: var(--muted);
+            margin-bottom: 20px;
+        }
+
+        .contract-address {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            word-break: break-all;
+            position: relative;
+        }
+
+        .copy-btn {
+            background: var(--accent);
+            color: var(--bg);
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-btn:hover {
+            background: #00cc6a;
+        }
+
+        .copy-btn.copied {
+            background: var(--warning);
+        }
+
+        /* Roadmap */
+        .roadmap {
+            background: linear-gradient(180deg, transparent 0%, var(--warning-dim) 100%);
+        }
+
+        .roadmap-timeline {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .roadmap-timeline::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--warning));
+        }
+
+        .roadmap-item {
+            display: flex;
+            gap: 24px;
+            padding-bottom: 40px;
+            position: relative;
+        }
+
+        .roadmap-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .roadmap-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--accent);
+            margin-top: 4px;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 0 4px var(--bg);
+        }
+
+        .roadmap-item.done .roadmap-dot {
+            background: var(--accent);
+        }
+
+        .roadmap-item.current .roadmap-dot {
+            background: var(--warning);
+            border-color: var(--warning);
+            animation: pulse-dot 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-dot {
+            0%, 100% { box-shadow: 0 0 0 4px var(--bg), 0 0 10px var(--warning); }
+            50% { box-shadow: 0 0 0 4px var(--bg), 0 0 20px var(--warning); }
+        }
+
+        .roadmap-content {
+            flex: 1;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+        }
+
+        .roadmap-phase {
+            display: inline-block;
+            padding: 4px 10px;
+            background: var(--accent-dim);
+            color: var(--accent);
+            border-radius: 50px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .roadmap-item.current .roadmap-phase {
+            background: var(--warning-dim);
+            color: var(--warning);
+        }
+
+        .roadmap-content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .roadmap-content p {
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .roadmap-tasks {
+            list-style: none;
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 8px;
+        }
+
+        .roadmap-tasks li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        .roadmap-tasks li.done {
+            color: var(--accent);
+        }
+
+        .roadmap-tasks li::before {
+            content: '';
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            flex-shrink: 0;
+        }
+
+        .roadmap-tasks li.done::before {
+            background: var(--accent);
+            border-color: var(--accent);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='%230a0a0a'%3E%3Cpath d='M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z'/%3E%3C/svg%3E");
+            background-size: 12px;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Community / Memes */
+        .community-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .meme-card {
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--card);
+            border: 1px solid var(--border);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .meme-card:hover {
+            border-color: var(--accent);
+            transform: scale(1.02);
+        }
+
+        .meme-placeholder {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            color: var(--muted);
+        }
+
+        .meme-placeholder svg {
+            width: 48px;
+            height: 48px;
+            opacity: 0.5;
+        }
+
+        /* Social Links */
+        .social-section {
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, var(--accent-dim) 100%);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 32px;
+        }
+
+        .social-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid var(--border);
+            background: var(--card);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .social-btn.twitter:hover {
+            border-color: #1da1f2;
+            box-shadow: 0 12px 30px rgba(29, 161, 242, 0.2);
+        }
+
+        .social-btn.telegram:hover {
+            border-color: #0088cc;
+            box-shadow: 0 12px 30px rgba(0, 136, 204, 0.2);
+        }
+
+        .social-btn.discord:hover {
+            border-color: #5865f2;
+            box-shadow: 0 12px 30px rgba(88, 101, 242, 0.2);
+        }
+
+        .social-btn.dexscreener:hover {
+            border-color: var(--accent);
+            box-shadow: 0 12px 30px var(--accent-glow);
+        }
+
+        .social-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Footer */
+        footer {
+            padding: 48px 0;
+            border-top: 1px solid var(--border);
+            background: var(--bg-elevated);
+        }
+
+        .footer-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .footer-copy {
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        .footer-copy .mono {
+            color: var(--accent);
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        .footer-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 13px;
+            transition: color 0.2s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Mobile menu */
+        .mobile-menu-btn {
+            display: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn svg {
+            width: 24px;
+            height: 24px;
+            color: var(--fg);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 10, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 24px;
+                gap: 16px;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .nav-links.open {
+                display: flex;
+            }
+
+            .header-cta .btn-secondary {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .stat-item {
+                padding: 0 8px;
+            }
+
+            .roadmap-timeline::before {
+                left: 15px;
+            }
+
+            .roadmap-dot {
+                width: 10px;
+                height: 10px;
+                margin-top: 6px;
+            }
+
+            .roadmap-item {
+                gap: 16px;
+            }
+
+            .footer-inner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-cta-group {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-cta-group .btn {
+                width: 100%;
+                max-width: 280px;
+            }
+        }
+
+        /* Reduced motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <header>
+        <div class="container header-inner">
+            <a href="#" class="logo">
+                <div class="logo-icon">$6OR7</div>
+                <span class="logo-text">$6OR7</span>
+            </a>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#tokenomics">Tokenomics</a></li>
+                    <li><a href="#buy">How to Buy</a></li>
+                    <li><a href="#roadmap">Roadmap</a></li>
+                    <li><a href="#community">Community</a></li>
+                </ul>
+            </nav>
+            <div class="header-cta">
+                <a href="#buy" class="btn btn-secondary">Buy Now</a>
+                <a href="https://x.com/26OR7" target="_blank" rel="noopener" class="btn btn-primary">Follow on X</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <div class="hero-badge">LIVE ON SOLANA</div>
+                    <h1>$6OR7 <span class="ticker mono">$6OR7</span></h1>
+                    <p class="hero-tagline">The most based meme coin on Solana. Zero tax. Burnt LP. Community owned. No team tokens. Just pure degen energy.</p>
+                    <div class="hero-cta-group">
+                        <a href="#buy" class="btn btn-primary">Buy $6OR7 on Raydium</a>
+                        <a href="https://x.com/26OR7" target="_blank" rel="noopener" class="btn btn-outline">Follow @26OR7</a>
+                        <a href="#community" class="btn btn-secondary">Join Community</a>
+                    </div>
+
+                    <div class="stats-bar">
+                        <div class="stat-item">
+                            <div class="stat-value mono" data-target="0">$0</div>
+                            <div class="stat-label">Market Cap</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value mono" data-target="0">$0.00</div>
+                            <div class="stat-label">Price</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value mono" data-target="0">0</div>
+                            <div class="stat-label">Holders</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value mono" data-target="0">$0</div>
+                            <div class="stat-label">24h Volume</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tokenomics -->
+        <section id="tokenomics" class="tokenomics">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Tokenomics</span>
+                    <h2 class="section-title">Simple. <span>Fair.</span> Based.</h2>
+                    <p class="section-desc">No hidden allocations. No team tokens. No nonsense. Just a clean launch for the community.</p>
+                </div>
+                <div class="tokenomics-grid">
+                    <article class="token-card">
+                        <div class="token-icon green">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>
+                        </div>
+                        <h3>Total Supply</h3>
+                        <p>1 Billion $6OR7 — No minting, no burning (except LP), fixed forever.</p>
+                        <div class="token-meta">
+                            <div class="token-meta-item">
+                                <span class="token-meta-label">Supply</span>
+                                <span class="token-meta-value mono">1,000,000,000</span>
+                            </div>
+                            <div class="token-meta-item">
+                                <span class="token-meta-label">Decimals</span>
+                                <span class="token-meta-value mono">9</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="token-card">
+                        <div class="token-icon orange">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5V21H17"></path><path d="M21 12V7H5V21H17"></path></svg>
+                        </div>
+                        <h3>Liquidity Burnt</h3>
+                        <p>100% of LP tokens sent to dead address. Rug proof. Forever.</p>
+                        <div class="token-meta">
+                            <div class="token-meta-item">
+                                <span class="token-meta-label">LP Status</span>
+                                <span class="token-meta-value mono">BURNT</span>
+                            </div>
+                            <div class="token-meta-item">
+                                <span class="token-meta-label">Authority</span>
+                                <span class="token-meta-value mono">REVOKED</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="token-card">
+                        <div class="token-icon blue">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+                        </div>
+                        <h3>Zero Tax</h3>
+                        <p>0% buy tax. 0% sell tax. 0% transfer tax. Trade freely.</p>
+                        <div class="token-meta">
+                            <div class="token-meta-item">
+                                <span class="token-meta-label">Buy Tax</span>
+                                <span class="token-meta-value mono">0%</span>
+                            </div>
+                            <div class="token-meta-item">
+                                <span class="token-meta-label">Sell Tax</span>
+                                <span class="token-meta-value mono">0%</span>
+                            </div>
+                        </div>
+                    </article>
+                    <article class="token-card">
+                        <div class="token-icon purple">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+                        </div>
+                        <h3>Community Owned</h3>
+                        <p>No team allocation. No VCs. No insiders. 100% fair launch.</p>
+                        <div class="token-meta">
+                            <div class="token-meta-item">
+                                <span class="token-meta-label">Team %</span>
+                                <span class="token-meta-value mono">0%</span>
+                            </div>
+                            <div class="token-meta-item">
+                                <span class="token-meta-label">Launch</span>
+                                <span class="token-meta-value mono">FAIR</span>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Buy -->
+        <section id="buy">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">How to Buy</span>
+                    <h2 class="section-title">Get <span>$6OR7</span> in 3 Steps</h2>
+                    <p class="section-desc">No CEX needed. Trade directly on-chain with Phantom, Solflare, or any Solana wallet.</p>
+                </div>
+                <div class="buy-steps">
+                    <article class="step-card">
+                        <div class="step-number">1</div>
+                        <h3>Get a Wallet</h3>
+                        <p>Download Phantom, Solflare, or Backpack. Create a wallet and save your seed phrase securely.</p>
+                        <a href="https://phantom.app/" target="_blank" rel="noopener" class="step-link">Get Phantom →</a>
+                    </article>
+                    <article class="step-card">
+                        <div class="step-number">2</div>
+                        <h3>Get SOL</h3>
+                        <p>Buy SOL on any exchange (Coinbase, Binance, Kraken) and send to your wallet address.</p>
+                        <a href="https://coinbase.com/" target="_blank" rel="noopener" class="step-link">Buy SOL →</a>
+                    </article>
+                    <article class="step-card">
+                        <div class="step-number">3</div>
+                        <h3>Swap for $6OR7</h3>
+                        <p>Go to Raydium or Jupiter, paste the contract address, and swap SOL for $6OR7.</p>
+                        <a href="https://raydium.io/" target="_blank" rel="noopener" class="step-link">Open Raydium →</a>
+                    </article>
+                </div>
+
+                <div class="contract-box">
+                    <h3>Contract Address</h3>
+                    <p>Copy and verify on <a href="https://solscan.io/" target="_blank" rel="noopener" style="color: var(--accent);">Solscan</a> before buying</p>
+                    <div class="contract-address mono" id="contractAddress">
+                        CONTRACT_ADDRESS_HERE
+                    </div>
+                    <button class="copy-btn" id="copyContract" onclick="copyContract()">Copy Address</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Roadmap -->
+        <section id="roadmap" class="roadmap">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Roadmap</span>
+                    <h2 class="section-title">The <span>Journey</span></h2>
+                    <p class="section-desc">No false promises. Just milestones we're building toward with the community.</p>
+                </div>
+                <div class="roadmap-timeline">
+                    <article class="roadmap-item done">
+                        <div class="roadmap-dot"></div>
+                        <div class="roadmap-content">
+                            <span class="roadmap-phase">Phase 1 — Launch</span>
+                            <h3>Fair Launch & Liquidity</h3>
+                            <p>Token deployed, LP burnt, contract renounced. Trading live on Raydium.</p>
+                            <ul class="roadmap-tasks">
+                                <li class="done">Token deployed on Solana</li>
+                                <li class="done">LP burnt & authority revoked</li>
+                                <li class="done">Live on Raydium & Jupiter</li>
+                                <li class="done">CoinGecko / CMC application</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="roadmap-item current">
+                        <div class="roadmap-dot"></div>
+                        <div class="roadmap-content">
+                            <span class="roadmap-phase">Phase 2 — Growth</span>
+                            <h3>Community & Awareness</h3>
+                            <p>Building the army. Raids, memes, partnerships, and organic growth.</p>
+                            <ul class="roadmap-tasks">
+                                <li>1,000+ holders milestone</li>
+                                <li>Major KOL partnerships</li>
+                                <li>Meme contests & rewards</li>
+                                <li>DexScreener trending</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="roadmap-item">
+                        <div class="roadmap-dot"></div>
+                        <div class="roadmap-content">
+                            <span class="roadmap-phase">Phase 3 — Expansion</span>
+                            <h3>Ecosystem & Utility</h3>
+                            <p>Real utility for holders. Staking, games, merch, and more.</p>
+                            <ul class="roadmap-tasks">
+                                <li>$6OR7 staking dApp</li>
+                                <li>Community governance</li>
+                                <li>Merch store (crypto payments)</li>
+                                <li>CEX listings</li>
+                            </ul>
+                        </div>
+                    </article>
+                    <article class="roadmap-item">
+                        <div class="roadmap-dot"></div>
+                        <div class="roadmap-content">
+                            <span class="roadmap-phase">Phase 4 — Domination</span>
+                            <h3>Top 100 Meme Coin</h3>
+                            <p>The endgame. Cultural impact. Generational wealth for diamond hands.</p>
+                            <ul class="roadmap-tasks">
+                                <li>Top 100 on CoinGecko</li>
+                                <li>Major exchange listings</li>
+                                <li>Mainstream recognition</li>
+                                <li>$6OR7 ecosystem fund</li>
+                            </ul>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community -->
+        <section id="community">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Community</span>
+                    <h2 class="section-title">The <span>Army</span></h2>
+                    <p class="section-desc">Memes, raids, alpha, and diamond hands. Join the most based community on Solana.</p>
+                </div>
+                <div class="community-grid" id="memeGrid">
+                    <!-- Meme cards will be inserted here -->
+                    <article class="meme-card">
+                        <div class="meme-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"></rect><path d="M2 10h20"></path><path d="M2 14h20"></path><path d="M2 18h20"></path></svg>
+                            <span>Your meme here</span>
+                        </div>
+                    </article>
+                    <article class="meme-card">
+                        <div class="meme-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"></rect><path d="M2 10h20"></path><path d="M2 14h20"></path><path d="M2 18h20"></path></svg>
+                            <span>Your meme here</span>
+                        </div>
+                    </article>
+                    <article class="meme-card">
+                        <div class="meme-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"></rect><path d="M2 10h20"></path><path d="M2 14h20"></path><path d="M2 18h20"></path></svg>
+                            <span>Your meme here</span>
+                        </div>
+                    </article>
+                    <article class="meme-card">
+                        <div class="meme-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"></rect><path d="M2 10h20"></path><path d="M2 14h20"></path><path d="M2 18h20"></path></svg>
+                            <span>Your meme here</span>
+                        </div>
+                    </article>
+                    <article class="meme-card">
+                        <div class="meme-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"></rect><path d="M2 10h20"></path><path d="M2 14h20"></path><path d="M2 18h20"></path></svg>
+                            <span>Your meme here</span>
+                        </div>
+                    </article>
+                    <article class="meme-card">
+                        <div class="meme-placeholder">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2"></rect><path d="M2 10h20"></path><path d="M2 14h20"></path><path d="M2 18h20"></path></svg>
+                            <span>Your meme here</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social -->
+        <section class="social-section">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Connect</span>
+                    <h2 class="section-title">Stay <span>Connected</span></h2>
+                    <p class="section-desc">Follow the journey. Join the conversation. Never miss an update.</p>
+                </div>
+                <div class="social-links">
+                    <a href="https://x.com/26OR7" target="_blank" rel="noopener" class="social-btn twitter" aria-label="Follow on X">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 9.721h-3.304l-7.124-8.26-8.222 9.721h-3.306l8.505-9.721-7.224-8.26h3.308l7.123 8.26 8.224-9.721z"/></svg>
+                    </a>
+                    <a href="https://t.me/6OR7" target="_blank" rel="noopener" class="social-btn telegram" aria-label="Join Telegram">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 22.193l-6.977-.99c-.74-.106-1.293-.73-1.395-1.485l-.952-7.18c-.083-.73.33-1.37.952-1.584l.194-.063 6.055-3.506a.77.77 0 01.527-.047c.242 0 .462.13.58.342l2.237 3.842 4.36-2.58a.77.77 0 01.523-.047c.328 0 .601.28.584.559l-.385 6.694 1.488 3.351c.156.354-.002.727-.403.875-.39.14-.808.034-1.07-.247l-3.076-3.338-5.925 3.337-.058.032c-.225.125-.474.11-.684-.048zm7.742-16.34l-4.803 2.837 1.253 5.514 5.083-3.075 1.873 2.382 4.591-5.389-5.003-2.269z"/></svg>
+                    </a>
+                    <a href="https://discord.gg/6OR7" target="_blank" rel="noopener" class="social-btn discord" aria-label="Join Discord">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.442.778-.693 1.204a.462.462 0 01-.52.003 12.34 12.34 0 00-1.826-.73.077.077 0 01-.042-.128 11.269 11.269 0 00-.544-.713.077.077 0 00-.128.035c-2.807.927-5.482 2.298-7.935 4.087a.083.083 0 01-.125-.008.43.43 0 00-.516-.002.077.077 0 00-.076.081c-.155.436-.294.877-.413 1.323a.5.5 0 01-.572.004.08.08 0 00-.077.075.076.076 0 00.03.062c1.71 3.807 5.094 7.304 10.287 8.495.425.099.818-.157 1.018-.533a.476.476 0 00.186-.507c-.613-1.13-1.107-2.29-1.482-3.475a.077.077 0 01.03-.11c2.2-.436 3.998-1.51 5.248-3.051a.077.077 0 00.031-.106.495.495 0 00-.172-.61 7.69 7.69 0 00-1.418-1.617.076.076 0 01-.004-.126c.18-.334.376-.655.587-.96a.49.49 0 00.162-.476.08.08 0 00-.081-.077c-.525-.347-1.455-1.396-1.455-1.396-.05-.038-.097-.076-.143-.117a19.316 19.316 0 01-1.089-4.76.077.077 0 01.079-.074 14.239 14.239 0 011.632-.207.077.077 0 01.077.077.076.076 0 00.077.077h.003a13.244 13.244 0 012.42.19.078.078 0 01.058.135c-.217.658-.443 1.307-.676 1.947a.077.077 0 00.01.106.47.47 0 00.508.158c1.384-.225 2.729-.585 4.005-1.056a.077.077 0 01.108-.017c.328.09.604.32.71.62.271.77.42 1.566.443 2.373a.082.082 0 00.082.078c.473.003.815-.325.902-.706a26.737 26.737 0 00.485-2.737.077.077 0 01.06-.095 20.283 20.283 0 012.755-.679.077.077 0 01.077.078.076.076 0 00.076.076h.004c.396 0 .782-.07 1.152-.198a.077.077 0 00.054-.118c-.148-.22-.275-.45-.38-.69a24.722 24.722 0 00-.734-2.379.077.077 0 01.015-.122c.316-.287.64-.562.96-.825a.077.077 0 00-.016-.117.516.516 0 00-.31-.536c-1.733-.67-3.358-1.617-4.775-2.77a.077.077 0 01-.02-.123c.05-.442.117-.873.196-1.292a.52.52 0 00-.17-.65.078.078 0 00-.105-.031.08.08 0 00-.08.078c-.333.92-.822 1.763-1.413 2.474a.079.079 0 01-.114.021 14.373 14.373 0 01-1.349-.51.076.076 0 00-.11-.023c-.42-.125-.838-.172-1.248-.172-.493 0-.99.066-1.446.19a.077.077 0 00-.077.076c0 .126.012.253.035.377a12.29 12.29 0 00-.323 1.253.076.076 0 01-.126.04c-.23 0-.458-.032-.682-.092a.077.077 0 00-.102.037.558.558 0 00-.189.622c.117.834.283 1.646.487 2.429a.077.077 0 01-.032.114c-.376.11-.774.174-1.168.174-.394 0-.784-.048-1.154-.14a.076.076 0 00-.084.029.077.077 0 00-.014.105c.08.327.17.64.272.937a.08.08 0 01-.028.114 14.91 14.91 0 01-.749.558.077.077 0 00-.014.106.077.077 0 00.087.086 10.74 10.74 0 001.286.34c.37.034.734-.063 1.013-.272a.077.077 0 01.106-.011c.488.22.956.516 1.395.877a.077.077 0 00.108-.011.077.077 0 00.01-.114c-.243-.83-.373-1.678-.373-2.53 0-.987.192-1.95.546-2.857a.077.077 0 01.038-.097c.231-.17.47-.293.71-.358a.077.077 0 00.062-.11c-.065-.244-.144-.479-.236-.7a.077.077 0 01.02-.104c.386-.452.828-.85 1.307-1.177a.077.077 0 01.104-.011.46.46 0 00.304-.12c.418-.35.878-.62 1.364-.797a.077.077 0 01.105-.01c.21 0 .417.027.617.08a.077.077 0 00.09-.028c.31-.27.66-.467 1.04-.58a.077.077 0 01.104.01.45.45 0 00.318.12c.415.28.84.592 1.26.89a.077.077 0 00.093-.029.076.076 0 00-.02-.105c-.384-1.01-.61-2.03-.61-3.073 0-.493.062-.976.18-1.435a.077.077 0 01.044-.1.544.544 0 00.064-.562.077.077 0 00-.1-.087 16.129 16.129 0 00-.73-.568.077.077 0 01-.025-.122c.135-.335.275-.664.415-.985a.077.077 0 00-.02-.115.49.49 0 00-.45-.382.077.077 0 01-.048-.088c.082-.518.182-1.03.289-1.527a.077.077 0 01.037-.096.54.54 0 00.064-.563.077.077 0 00-.1-.087c-.465-.127-.92-.234-1.357-.308a.077.077 0 01-.048-.116.078.078 0 00-.078-.077H5.776a.077.077 0 01-.077-.077.076.076 0 00-.076-.076H4.55a.077.077 0 00-.077.077.076.076 0 01-.032.107c-.23.533-.49 1.055-.75 1.555a.077.077 0 01-.054.095 7.32 7.32 0 00-.473.49.077.077 0 01-.106.012.494.494 0 00-.31.12c-.42.35-.87.62-1.35.797a.077.077 0 01-.105.01c-.21 0-.417-.027-.617-.08a.077.077 0 00-.09.028c-.31.27-.66.467-1.04.58a.077.077 0 01-.104-.01.45.45 0 00-.318-.12c-.415-.28-.84-.592-1.26-.89a.077.077 0 00-.093.029.076.076 0 00.02.105c.384 1.01.61 2.03.61 3.073 0 .493-.062.976-.18 1.435a.077.077 0 01-.044.1.544.544 0 00-.064.562.077.077 0 00.1.087 16.129 16.129 0 00.73.568.077.077 0 01.025.122c-.135.335-.275.664-.415.985a.077.077 0 00.02.115.49.49 0 00.45.382.077.077 0 01.048.088c-.082.518-.182 1.03-.289 1.527a.077.077 0 01-.037.096.54.54 0 00-.064.563.077.077 0 00.1.087c.465.127.92.234 1.357.308a.077.077 0 01.048.116.078.078 0 00.078.077h.003a.077.077 0 01.077.077.076.076 0 00.076.076h1.226a.077.077 0 01.077.077.076.076 0 00.076.076h.003c.396 0 .782.07 1.152.198a.077.077 0 00-.054.118c.148.22.275.45.38.69a24.722 24.722 0 00.734 2.379.077.077 0 01-.015.122c-.316.287-.64.562-.96.825a.077.077 0 00.016.117.516.516 0 00.31.536c1.733.67 3.358 1.617 4.775 2.77a.077.077 0 01.02.123c-.05.442-.117.873-.196 1.292a.52.52 0 00.17.65.078.078 0 00.105.031.08.08 0 00.08-.078c.333-.92.822-1.763 1.413-2.474a.079.079 0 01.114-.021 14.373 14.373 0 01 1.349.51.076.076 0 00.11.023c.42.125.838.172 1.248.172.493 0 .99-.066 1.446-.19a.077.077 0 00.077-.076c0-.126-.012-.253-.035-.377a12.29 12.29 0 00.323-1.253.076.076 0 01.126-.04c.23 0 .458.032.682.092a.077.077 0 00.102-.037.558.558 0 00.189-.622c-.117-.834-.283-1.646-.487-2.429a.077.077 0 01.032-.114c.376-.11.774-.174 1.168-.174.394 0 .784.048 1.154.14a.076.076 0 00.084-.029.077.077 0 00.014-.105c-.08-.327-.17-.64-.272-.937a.08.08 0 01.028-.114 14.91 14.91 0 01.749-.558.077.077 0 00.014-.106.077.077 0 00-.087-.086 10.74 10.74 0 00-1.286-.34c-.37-.034-.734.063-1.013.272a.077.077 0 01-.106.011c-.488-.22-.956-.516-1.395-.877a.077.077 0 00-.108.011.077.077 0 00-.01.114c.243.83.373 1.678.373 2.53 0 .987-.192 1.95-.546 2.857a.077.077 0 01-.038.097c-.231.17-.47.293-.71.358a.077.077 0 00-.062.11c.065.244.144.479.236.7a.077.077 0 01-.02.104c-.386.452-.828.85-1.307 1.177a.077.077 0 01-.104.011.46.46 0 00-.304.12c-.418.35-.878.62-1.364.797a.077.077 0 01-.105.01c-.21 0-.417-.027-.617-.08a.077.077 0 00-.09.028c-.31.27-.66.467-1.04.58a.077.077 0 01-.104-.01.45.45 0 00-.318-.12c-.415-.28-.84-.592-1.26-.89a.077.077 0 00-.093.029.076.076 0 00-.02-.105c.384-1.01.61-2.03.61-3.073z"/></svg>
+                    </a>
+                    <a href="https://dexscreener.com/solana/" target="_blank" rel="noopener" class="social-btn dexscreener" aria-label="View on DexScreener">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-inner">
+            <p class="footer-copy"><span class="mono">$6OR7</span> — Community driven meme coin on Solana. No team tokens. Burnt LP. Zero tax.</p>
+            <div class="footer-links">
+                <a href="https://x.com/26OR7" target="_blank" rel="noopener">X/Twitter</a>
+                <a href="https://t.me/6OR7" target="_blank" rel="noopener">Telegram</a>
+                <a href="https://discord.gg/6OR7" target="_blank" rel="noopener">Discord</a>
+                <a href="#buy">Buy on Raydium</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            const isOpen = navLinks.classList.contains('open');
+            mobileMenuBtn.innerHTML = isOpen
+                ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>'
+                : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+        });
+
+        // Close mobile menu on link click
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('open');
+                mobileMenuBtn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+            });
+        });
+
+        // Copy contract address
+        function copyContract() {
+            const address = document.getElementById('contractAddress').textContent.trim();
+            const btn = document.getElementById('copyContract');
+
+            if (address === 'CONTRACT_ADDRESS_HERE') {
+                alert('Please update the contract address in the HTML file first!');
+                return;
+            }
+
+            navigator.clipboard.writeText(address).then(() => {
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = 'Copy Address';
+                    btn.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        // Animate stats on scroll
+        const statValues = document.querySelectorAll('.stat-value[data-target]');
+
+        function animateValue(el, target, duration = 2000) {
+            const start = 0;
+            const startTime = performance.now();
+
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
+                const current = start + (target - start) * eased;
+
+                if (target >= 1000000) {
+                    el.textContent = '$' + (current / 1000000).toFixed(2) + 'M';
+                } else if (target >= 1000) {
+                    el.textContent = '$' + (current / 1000).toFixed(1) + 'K';
+                } else if (target < 1) {
+                    el.textContent = '$' + current.toFixed(6);
+                } else {
+                    el.textContent = Math.floor(current).toLocaleString();
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                }
+            }
+
+            requestAnimationFrame(update);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseFloat(entry.target.dataset.target);
+                    if (target > 0) {
+                        animateValue(entry.target, target);
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        statValues.forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Add scroll effect to header
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            const currentScroll = window.pageYOffset;
+
+            if (currentScroll > 100) {
+                header.style.borderBottomColor = 'rgba(0, 255, 136, 0.2)';
+            } else {
+                header.style.borderBottomColor = 'var(--border)';
+            }
+
+            lastScroll = currentScroll;
+        });
+    </script>
+</body>
+</html>
